@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Momentum App</title>
+  </head>
+  <body>
+    <!-- 날씨 (우측 상단) -->
+    <div id="weather">
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- 로그아웃 버튼 (좌측 상단) -->
+    <button class="hidden" id="logout-btn">로그아웃</button>
+
+    <!-- 시계 -->
+    <h2 id="clock">00:00:00</h2>
+    <h3 id="date"></h3>
+
+    <!-- 로그인 폼 -->
+    <form class="hidden" id="login-form">
+      <input
+        required
+        maxlength="15"
+        type="text"
+        placeholder="이름을 입력하세요"
+      />
+      <input type="submit" value="로그인" />
+    </form>
+
+    <!-- 인사말 -->
+    <h1 class="hidden" id="greeting"></h1>
+
+    <!-- 투두 -->
+    <form class="hidden" id="todo-form">
+      <input type="text" placeholder="새로운 할 일을 입력하세요" required />
+    </form>
+    <ul id="todo-list"></ul>
+
+    <!-- 명언 -->
+    <div id="quote">
+      <span></span>
+      <span></span>
+    </div>
+
+    <script src="js/greetings.js"></script>
+    <script src="js/clock.js"></script>
+    <script src="js/quotes.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/todo.js"></script>
+    <script src="js/weather.js"></script>
+  </body>
+</html>

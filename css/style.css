@@ -1,0 +1,415 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink: #ff00aa;
+  --cyan: #00f0ff;
+  --lime: #c4ff00;
+  --purple: #b026ff;
+  --yellow: #ffea00;
+  --black: #0a0014;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--black);
+}
+
+/* 배경 이미지 - 채도 폭발 */
+.bg-image {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -3;
+  filter: saturate(1.6) contrast(1.1) hue-rotate(10deg);
+}
+
+/* 컬러풀 그라디언트 오버레이 (배경 위에 색을 입힘) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 0, 170, 0.45) 0%,
+    rgba(176, 38, 255, 0.35) 40%,
+    rgba(0, 240, 255, 0.4) 100%
+  );
+  z-index: -2;
+  mix-blend-mode: screen;
+}
+
+/* 노이즈 + 스캔라인 효과 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== 날씨 (우측 상단) ===== */
+#weather {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background: var(--black);
+  border: 3px solid var(--cyan);
+  padding: 12px 18px;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: right;
+  font-size: 14px;
+  min-width: 130px;
+  box-shadow: 6px 6px 0 var(--pink);
+  transform: rotate(2deg);
+  transition: transform 0.2s;
+}
+
+#weather:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+#weather span:first-child {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#weather span:last-child {
+  font-size: 12px;
+  color: var(--lime);
+  font-weight: 600;
+}
+
+/* ===== 로그아웃 버튼 ===== */
+#logout-btn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  background: var(--pink);
+  border: 3px solid var(--black);
+  color: var(--black);
+  padding: 10px 22px;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 6px 6px 0 var(--cyan);
+  transform: rotate(-2deg);
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+#logout-btn:hover {
+  background: var(--lime);
+  transform: rotate(0deg) translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--cyan);
+}
+
+/* ===== 시계 (네온 글로우) ===== */
+#clock {
+  margin-top: 60px;
+  font-family: 'Orbitron', 'Press Start 2P', monospace;
+  font-size: 110px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  background: linear-gradient(
+    180deg,
+    #ff00aa 0%,
+    #b026ff 50%,
+    #00f0ff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 0, 170, 0.9))
+    drop-shadow(0 0 20px rgba(176, 38, 255, 0.7))
+    drop-shadow(0 0 40px rgba(0, 240, 255, 0.5));
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 8px rgba(255, 0, 170, 0.9))
+      drop-shadow(0 0 20px rgba(176, 38, 255, 0.7))
+      drop-shadow(0 0 40px rgba(0, 240, 255, 0.5));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 12px rgba(255, 0, 170, 1))
+      drop-shadow(0 0 30px rgba(176, 38, 255, 0.9))
+      drop-shadow(0 0 60px rgba(0, 240, 255, 0.7));
+  }
+}
+
+#date {
+  font-family: 'Orbitron', monospace;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cyan);
+  margin-top: 20px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  text-shadow:
+    0 0 8px var(--cyan),
+    0 0 20px rgba(0, 240, 255, 0.6);
+}
+
+/* ===== 로그인 폼 ===== */
+#login-form {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+#login-form input[type="text"] {
+  padding: 16px 28px;
+  border: 4px solid var(--lime);
+  background: var(--black);
+  color: var(--lime);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  width: 320px;
+  text-align: center;
+  outline: none;
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--pink);
+  transition: all 0.15s;
+}
+
+#login-form input[type="text"]:focus {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--pink);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+#login-form input[type="text"]::placeholder {
+  color: rgba(196, 255, 0, 0.5);
+}
+
+#login-form input[type="submit"] {
+  padding: 12px 40px;
+  border: 4px solid var(--black);
+  background: var(--cyan);
+  color: var(--black);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  cursor: pointer;
+  border-radius: 0;
+  font-family: inherit;
+  box-shadow: 6px 6px 0 var(--purple);
+  transition: all 0.15s;
+}
+
+#login-form input[type="submit"]:hover {
+  background: var(--yellow);
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--purple);
+}
+
+/* ===== 인사말 ===== */
+#greeting {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 28px;
+  color: #fff;
+  text-shadow:
+    3px 3px 0 var(--pink),
+    -2px -2px 0 var(--cyan);
+  letter-spacing: 1px;
+}
+
+/* ===== 투두 폼 ===== */
+#todo-form {
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 20px;
+}
+
+#todo-form input {
+  width: 100%;
+  padding: 14px 22px;
+  border: 4px solid var(--purple);
+  background: var(--black);
+  color: var(--yellow);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  outline: none;
+  border-radius: 0;
+  box-shadow: 5px 5px 0 var(--lime);
+  transition: all 0.15s;
+}
+
+#todo-form input:focus {
+  border-color: var(--pink);
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--lime);
+}
+
+#todo-form input::placeholder {
+  color: rgba(255, 234, 0, 0.5);
+}
+
+/* ===== 투두 리스트 ===== */
+#todo-list {
+  list-style: none;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#todo-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  background: var(--black);
+  border: 3px solid #fff;
+  border-radius: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  position: relative;
+  transition: transform 0.15s;
+}
+
+/* 투두 아이템마다 다른 색 그림자 (재미용) */
+#todo-list li:nth-child(4n+1) { box-shadow: 5px 5px 0 var(--pink); border-color: var(--pink); }
+#todo-list li:nth-child(4n+2) { box-shadow: 5px 5px 0 var(--cyan); border-color: var(--cyan); }
+#todo-list li:nth-child(4n+3) { box-shadow: 5px 5px 0 var(--lime); border-color: var(--lime); }
+#todo-list li:nth-child(4n+4) { box-shadow: 5px 5px 0 var(--yellow); border-color: var(--yellow); }
+
+#todo-list li:hover {
+  transform: translate(2px, 2px) rotate(-0.5deg);
+}
+
+#todo-list li button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px 10px;
+  border-radius: 0;
+  transition: transform 0.15s;
+}
+
+#todo-list li button:hover {
+  transform: scale(1.4) rotate(15deg);
+}
+
+/* ===== 명언 ===== */
+#quote {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  max-width: 640px;
+  padding: 12px 24px;
+  background: var(--black);
+  border: 3px dashed var(--pink);
+}
+
+#quote span:first-child {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  font-style: italic;
+  margin-bottom: 6px;
+  color: var(--lime);
+  text-shadow: 0 0 6px rgba(196, 255, 0, 0.5);
+}
+
+#quote span:last-child {
+  font-size: 12px;
+  color: var(--cyan);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ===== 모바일 ===== */
+@media (max-width: 600px) {
+  #clock {
+    font-size: 38px;
+    margin-top: 90px;
+    letter-spacing: 2px;
+  }
+  #date {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+  #weather {
+    top: 12px;
+    right: 12px;
+    padding: 8px 12px;
+    font-size: 12px;
+    min-width: 100px;
+    transform: rotate(0deg);
+  }
+  #weather span:first-child { font-size: 14px; }
+  #weather span:last-child { font-size: 10px; }
+  #logout-btn {
+    top: 12px;
+    left: 12px;
+    padding: 6px 14px;
+    font-size: 11px;
+    transform: rotate(0deg);
+  }
+  #greeting { font-size: 22px; }
+  #login-form input[type="text"] { width: 280px; font-size: 14px; }
+  #quote {
+    position: static;
+    transform: none;
+    margin-top: 40px;
+  }
+}
